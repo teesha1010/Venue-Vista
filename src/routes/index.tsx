@@ -32,7 +32,8 @@ const categoryImages: Record<string, string> = {
 
 function Index() {
   const featured = [...venues].sort((a, b) => a.recommended - b.recommended).slice(0, 6);
-  const spotlight = getVenue("rajmahal-palace-jaipur")!;
+  const spotlight = getVenue("rajmahal-palace-jaipur");
+  if (!spotlight) return null;
   return (
     <>
       <Hero />
@@ -208,8 +209,6 @@ function Index() {
 
       {/* Testimonials */}
       <section className="relative overflow-hidden bg-charcoal px-5 py-24 md:py-32 lg:px-8">
-        <div className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 animate-float rounded-full bg-primary/30 blur-3xl" />
-        <div className="pointer-events-none absolute -right-40 -bottom-40 h-96 w-96 animate-float rounded-full bg-gold/20 blur-3xl [animation-delay:-3s]" />
         <div className="relative">
           <SectionHeading center light eyebrow="Kind words" title="Moments Our Couples & Clients Remember." />
           <div className="mt-14"><Testimonials /></div>

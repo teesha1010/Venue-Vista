@@ -241,13 +241,13 @@ export const getVenue = (id: string) => venues.find((v) => v.id === id);
 export const formatINR = (n: number) => "₹" + n.toLocaleString("en-IN");
 
 export interface VenueFilters {
-  q?: string;
-  location?: string;
-  type?: string;
-  guests?: number;
-  min?: number;
-  max?: number;
-  sort?: string;
+  q?: string | undefined;
+  location?: string | undefined;
+  type?: string | undefined;
+  guests?: number | undefined;
+  min?: number | undefined;
+  max?: number | undefined;
+  sort?: string | undefined;
 }
 
 export function filterVenues(list: Venue[], f: VenueFilters): Venue[] {

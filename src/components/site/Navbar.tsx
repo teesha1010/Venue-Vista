@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
@@ -41,7 +42,7 @@ export function Navbar() {
             <li key={l.label}>
               <Link
                 to={l.to}
-                hash={l.hash}
+                {...(l.hash ? { hash: l.hash } : {})}
                 activeOptions={{ exact: true, includeHash: true }}
                 className={cn(
                   "group relative text-sm font-medium tracking-wide transition-colors",
@@ -61,7 +62,7 @@ export function Navbar() {
           >
             Find Your Venue
           </Link>
-          <button
+          <Button variant="unstyled"
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? "Close menu" : "Open menu"}
@@ -69,14 +70,14 @@ export function Navbar() {
             className={cn("rounded-full p-2.5 lg:hidden", solid ? "text-foreground" : "text-primary-foreground")}
           >
             {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
+          </Button>
         </div>
       </nav>
       <div className={cn("grid overflow-hidden transition-all duration-500 lg:hidden", open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
         <ul className="min-h-0 space-y-1 px-5 pt-4 pb-6">
           {links.map((l, i) => (
             <li key={l.label} style={{ transitionDelay: `${i * 60}ms` }} className={cn("transition-all duration-500", open ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0")}>
-              <Link to={l.to} hash={l.hash} onClick={() => setOpen(false)} className="block border-b border-border/60 py-3.5 font-display text-xl text-foreground">
+              <Link to={l.to} {...(l.hash ? { hash: l.hash } : {})} onClick={() => setOpen(false)} className="block border-b border-border/60 py-3.5 font-display text-xl text-foreground">
                 {l.label}
               </Link>
             </li>

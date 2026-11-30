@@ -10,11 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as EnquireIdRouteImport } from './routes/enquire.$id'
 import { Route as VenuesIndexRouteImport } from './routes/venues.index'
+import { Route as VenuesIdRouteImport } from './routes/venues.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnquireIdRoute = EnquireIdRouteImport.update({
+  id: '/enquire/$id',
+  path: '/enquire/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const VenuesIndexRoute = VenuesIndexRouteImport.update({
@@ -22,30 +41,59 @@ const VenuesIndexRoute = VenuesIndexRouteImport.update({
   path: '/venues/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VenuesIdRoute = VenuesIdRouteImport.update({
+  id: '/venues/$id',
+  path: '/venues/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/enquire/$id': typeof EnquireIdRoute
+  '/venues/$id': typeof VenuesIdRoute
   '/venues/': typeof VenuesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/enquire/$id': typeof EnquireIdRoute
+  '/venues/$id': typeof VenuesIdRoute
   '/venues': typeof VenuesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/contact': typeof ContactRoute
+  '/enquire/$id': typeof EnquireIdRoute
+  '/venues/$id': typeof VenuesIdRoute
   '/venues/': typeof VenuesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/venues/'
+  fullPaths:
+    '/' | '/about' | '/contact' | '/enquire/$id' | '/venues/$id' | '/venues/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/venues'
-  id: '__root__' | '/' | '/venues/'
+  to: '/' | '/about' | '/contact' | '/enquire/$id' | '/venues/$id' | '/venues'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/enquire/$id'
+    | '/venues/$id'
+    | '/venues/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ContactRoute: typeof ContactRoute
+  EnquireIdRoute: typeof EnquireIdRoute
+  VenuesIdRoute: typeof VenuesIdRoute
   VenuesIndexRoute: typeof VenuesIndexRoute
 }
 
@@ -58,6 +106,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/enquire/$id': {
+      id: '/enquire/$id'
+      path: '/enquire/$id'
+      fullPath: '/enquire/$id'
+      preLoaderRoute: typeof EnquireIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/venues/': {
       id: '/venues/'
       path: '/venues'
@@ -65,11 +134,22 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof VenuesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/venues/$id': {
+      id: '/venues/$id'
+      path: '/venues/$id'
+      fullPath: '/venues/$id'
+      preLoaderRoute: typeof VenuesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ContactRoute: ContactRoute,
+  EnquireIdRoute: EnquireIdRoute,
+  VenuesIdRoute: VenuesIdRoute,
   VenuesIndexRoute: VenuesIndexRoute,
 }
 export const routeTree = rootRouteImport

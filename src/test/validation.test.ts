@@ -20,6 +20,13 @@ describe("enquiry rules", () => {
   it("requires positive guest count", () => {
     expect(enquirySchema.safeParse({ ...base, guest_count: 0 }).success).toBe(false);
   });
+  it("uses India time at the midnight boundary", () => {
+    expect(todayIST(new Date("2026-11-28T18:29:00Z"))).toBe("2026-11-28");
+    expect(todayIST(new Date("2026-11-28T18:30:00Z"))).toBe("2026-11-29");
+  });
+  it("rejects an invalid calendar date", () => {
+    expect(enquirySchema.safeParse({ ...base, event_date: "2999-02-31" }).success).toBe(false);
+  });
   it("rejects bad email", () => {
     expect(enquirySchema.safeParse({ ...base, email: "nope" }).success).toBe(false);
   });
@@ -32,6 +39,7 @@ describe("venue filters", () => {
   });
   it("sorts by price ascending", () => {
     const r = filterVenues(venues, { sort: "price-asc" });
-    expect(r[0]!.price).toBeLessThanOrEqual(r[1]!.price);
+    expect(r.at(0)?.price).toBe(35000);
+    expect(r.at(1)?.price).toBe(45000);
   });
 });

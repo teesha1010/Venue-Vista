@@ -43,9 +43,9 @@ export function Footer() {
         <div>
           <h3 className="mb-5 text-lg text-primary-foreground">Get in touch</h3>
           <ul className="space-y-3 text-sm">
-            <li className="flex gap-3"><Mail className="h-4 w-4 shrink-0 text-gold" /> hello@venuevista.in</li>
-            <li className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-gold" /> +91 98200 12345</li>
-            <li className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-gold" /> Kala Ghoda, Fort, Mumbai 400001</li>
+            <li className="flex gap-3"><Mail className="h-4 w-4 shrink-0 text-gold" /> Email details coming soon</li>
+            <li className="flex gap-3"><Phone className="h-4 w-4 shrink-0 text-gold" /> Phone details coming soon</li>
+            <li className="flex gap-3"><MapPin className="h-4 w-4 shrink-0 text-gold" /> India · address to be confirmed</li>
           </ul>
         </div>
       </div>

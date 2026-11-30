@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Search, X } from "lucide-react";
 import { LOCATIONS, EVENT_TYPES, type VenueFilters } from "@/data/venues";
@@ -54,9 +55,9 @@ export function Filters({ value, onChange, onClear }: Props) {
           <input id="f-max" type="number" min={0} step={5000} inputMode="numeric" placeholder="Any" value={value.max ?? ""} onChange={(e) => onChange({ max: num(e.target.value) })} className={box} />
         </div>
       </div>
-      <button type="button" onClick={onClear} className="flex w-full items-center justify-center gap-2 rounded-full border border-foreground/15 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary">
+      <Button variant="unstyled" type="button" onClick={onClear} className="flex w-full items-center justify-center gap-2 rounded-full border border-foreground/15 py-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary">
         <X className="h-4 w-4" /> Clear all filters
-      </button>
+      </Button>
     </div>
   );
 }

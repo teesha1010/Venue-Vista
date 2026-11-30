@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { MapPin, Sparkles, Users, Wallet, Search } from "lucide-react";
@@ -58,9 +59,9 @@ export function SearchPanel() {
           </select>
         </label>
         <div className="p-3 sm:col-span-2 lg:col-span-1">
-          <button type="submit" className="flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-8 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-gold hover:text-charcoal">
+          <Button variant="unstyled" type="submit" className="flex h-full min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-primary px-8 text-sm font-semibold text-primary-foreground transition-all duration-300 hover:bg-gold hover:text-charcoal">
             <Search className="h-4 w-4" /> Explore Venues
-          </button>
+          </Button>
         </div>
       </div>
     </form>

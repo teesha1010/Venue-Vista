@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Heart, MapPin, Star, Users, ArrowUpRight } from "lucide-react";
@@ -32,7 +33,7 @@ export function VenueCard({ venue, layout = "grid", eager = false }: { venue: Ve
         <img src={venue.image} alt={venue.name} width={1200} height={912} loading={eager ? "eager" : "lazy"} className="h-full w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
         <div className="absolute inset-0 bg-linear-to-t from-overlay/60 via-transparent to-transparent" />
         <span className="absolute top-4 left-4 rounded-full bg-background/90 px-3 py-1 text-xs font-medium tracking-wide text-foreground backdrop-blur">{venue.category}</span>
-        <button
+        <Button variant="unstyled"
           type="button"
           onClick={toggle}
           aria-label={fav ? `Remove ${venue.name} from favourites` : `Save ${venue.name} to favourites`}
@@ -40,7 +41,7 @@ export function VenueCard({ venue, layout = "grid", eager = false }: { venue: Ve
           className="absolute top-3 right-3 rounded-full bg-background/90 p-2.5 backdrop-blur transition-transform duration-300 hover:scale-110 active:scale-90"
         >
           <Heart className={cn("h-4 w-4 transition-all duration-300", fav ? "scale-110 fill-primary text-primary" : "text-foreground")} />
-        </button>
+        </Button>
         <span className="absolute bottom-4 left-4 flex items-center gap-1 text-sm font-medium text-primary-foreground">
           <Star className="h-4 w-4 fill-gold text-gold" /> {venue.rating.toFixed(1)}
           <span className="text-primary-foreground/70">({venue.reviews})</span>

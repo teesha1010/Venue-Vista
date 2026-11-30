@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /** Today's date (YYYY-MM-DD) in India time. */
 export function todayIST(now: Date = new Date()): string {
-  const ist = new Date(now.getTime() + (5.5 * 60 + now.getTimezoneOffset()) * 60000);
+  const ist = new Date(now.getTime() + 5.5 * 60 * 60000);
   return ist.toISOString().slice(0, 10);
 }
 
@@ -26,6 +26,7 @@ export const enquirySchema = z.object({
     .string()
     .min(1, "Please choose an event date")
     .regex(/^\d{4}-\d{2}-\d{2}$/, "Enter a valid date")
+    .refine((d) => !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d, "Enter a valid calendar date")
     .refine((d) => d >= todayIST(), "Event date cannot be in the past"),
   guest_count: z.coerce
     .number({ message: "Enter the expected guest count" })

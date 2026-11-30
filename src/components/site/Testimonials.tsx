@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play, Quote, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -45,16 +46,16 @@ export function Testimonials() {
         ))}
       </div>
       <div className="mt-10 flex items-center justify-center gap-4">
-        <button type="button" onClick={() => go(-1)} aria-label="Previous review" className="rounded-full border border-primary-foreground/25 p-3 text-primary-foreground transition-all hover:border-gold hover:text-gold"><ChevronLeft className="h-5 w-5" /></button>
+        <Button variant="unstyled" type="button" onClick={() => go(-1)} aria-label="Previous review" className="rounded-full border border-primary-foreground/25 p-3 text-primary-foreground transition-all hover:border-gold hover:text-gold"><ChevronLeft className="h-5 w-5" /></Button>
         <div className="flex gap-2">
           {reviews.map((r, idx) => (
-            <button key={r.name} type="button" onClick={() => setI(idx)} aria-label={`Show review ${idx + 1}`} className={cn("h-1.5 rounded-full transition-all duration-500", idx === i ? "w-10 bg-gold" : "w-4 bg-primary-foreground/30")} />
+            <Button variant="unstyled" key={r.name} type="button" onClick={() => setI(idx)} aria-label={`Show review ${idx + 1}`} className={cn("h-1.5 rounded-full transition-all duration-500", idx === i ? "w-10 bg-gold" : "w-4 bg-primary-foreground/30")} />
           ))}
         </div>
-        <button type="button" onClick={() => go(1)} aria-label="Next review" className="rounded-full border border-primary-foreground/25 p-3 text-primary-foreground transition-all hover:border-gold hover:text-gold"><ChevronRight className="h-5 w-5" /></button>
-        <button type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause reviews" : "Play reviews"} className="rounded-full p-3 text-primary-foreground/70 hover:text-gold">
+        <Button variant="unstyled" type="button" onClick={() => go(1)} aria-label="Next review" className="rounded-full border border-primary-foreground/25 p-3 text-primary-foreground transition-all hover:border-gold hover:text-gold"><ChevronRight className="h-5 w-5" /></Button>
+        <Button variant="unstyled" type="button" onClick={() => setPlaying((p) => !p)} aria-label={playing ? "Pause reviews" : "Play reviews"} className="rounded-full p-3 text-primary-foreground/70 hover:text-gold">
           {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-        </button>
+        </Button>
       </div>
       <p className="mt-6 text-xs text-primary-foreground/50">Sample reviews shown for demonstration purposes.</p>
     </div>

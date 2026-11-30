@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep static demonstration venues in a shared browser-safe data module, with page composition in TanStack routes and reusable presentation in site components; this prevents listing and enquiry divergence.
+- Use validated public server functions for write-only enquiries and contact messages, with service credentials loaded inside handlers and no visitor read access; this protects personal submission data.
+- Keep discovery filters and sort/view state in validated URL search parameters; this makes searches shareable and supports back navigation.
