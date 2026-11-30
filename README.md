@@ -1,4 +1,4 @@
-# Venue Moment Finder
+# Venue Vista
 
 # Project: VenueVista – Premium Event Venue Discovery & Booking Platform
 
